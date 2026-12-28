@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>يلا وي - رحلات، نقل بضائع وتاكسي في العراق</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --cargo: #d97706;
+      --taxi: #2563eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 80px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      background: white;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: #0f172a;
+      color: white;
+      border-color: #0f172a;
+    }
+
+    .search-box {
+      margin-bottom: 14px;
+    }
+
+    input[type="text"], input[type="number"], input[type="date"], input[type="time"], input[type="tel"], select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: white;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      border: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .badge-ride { background: #ccfbf1; color: var(--primary-dark); }
+    .badge-cargo { background: #fef3c7; color: #92400e; }
+    .badge-taxi { background: #dbeafe; color: #1e40af; }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .route {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--text);
+    }
+
+    .price {
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: var(--primary);
+      background: #f0fdfa;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .note {
+      font-size: 0.88rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border-right: 3px solid var(--border);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .author {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: white;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.88rem;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .hidden { display: none; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🚗 يلا وي</h1>
+    <p>مشاركة رحلات • نقل بضائع • تاكسي بين المدن</p>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('search')">🔍 تصفح الإعلانات</button>
+      <button class="tab-btn" onclick="switchTab('offer')">➕ أضف إعلان</button>
+    </div>
+
+    <!-- Search View -->
+    <div id="search-view">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="ابحث عن مدينة (مثلاً: ميسان، البصرة، بغداد...)" oninput="renderItems()">
+      </div>
+
+      <div class="filter-chips">
+        <button class="chip active" onclick="setFilter('all', this)">الكل</button>
+        <button class="chip" onclick="setFilter('ride', this)">🚗 مشاركة رحلة</button>
+        <button class="chip" onclick="setFilter('cargo', this)">📦 نقل بضائع / طرود</button>
+        <button class="chip" onclick="setFilter('taxi', this)">🚕 تاكسي بين المدن</button>
+      </div>
+
+      <div id="items-list"></div>
+    </div>
+
+    <!-- Offer View -->
+    <div id="offer-view" class="hidden">
+      <form id="offer-form" onsubmit="addItem(event)">
+        <div class="form-group">
+          <label>نوع الإعلان</label>
+          <select id="type" onchange="toggleFormFields()">
+            <option value="ride">🚗 مشاركة رحلة (لدي مقاعد فارغة / أبحث عن رحلة)</option>
+            <option value="cargo">📦 نقل بضائع / طرود (داخل أو خارج المدينة)</option>
+            <option value="taxi">🚕 تاكسي بين المدن</option>
+          </select>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label>من</label>
+            <input type="text" id="from" required placeholder="مثال: ميسان">
+          </div>
+          <div class="form-group">
+            <label>إلى</label>
+            <input type="text" id="to" required placeholder="مثال: البصرة">
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label>التاريخ</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="form-group">
+            <label>الوقت</label>
+            <input type="time" id="time" required>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group" id="seats-group">
+            <label>عدد المقاعد</label>
+            <select id="seats">
+              <option value="1">مقعد واحد</option>
+              <option value="2">مقعدان</option>
+              <option value="3" selected>3 مقاعد</option>
+              <option value="4">4 مقاعد</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>السعر (اتركه فارغاً للاتفاق)</label>
+            <input type="number" id="price" placeholder="بالاتفاق" step="500">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>تفاصيل إضافية (اختياري)</label>
+          <textarea id="note" placeholder="مثال: أمرّ بالطريق السريع، أستطيع حمل كرتون أو حقيبة، أو نوع البضاعة المطلوب نقلها..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>الاسم</label>
+          <input type="text" id="author" required placeholder="مثال: علي أحمد">
+        </div>
+
+        <div class="form-group">
+          <label>رقم الواتساب (مع رمز العراق 964)</label>
+          <input type="tel" id="phone" required placeholder="9647701234567">
+        </div>
+
+        <button type="submit" class="btn-submit">نشر الإعلان الآن</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const defaultItems = [
+      {
+        id: 1,
+        type: "ride",
+        from: "ميسان",
+        to: "البصرة",
+        date: "2026-12-28",
+        time: "08:00",
+        seats: 3,
+        price: "",
+        note: "مسافر اليوم صباحاً، يمكنني أخذ ركاب أو أغراض خفيفة في الطريق.",
+        author: "أحمد كريم",
+        phone: "9647700000001"
+      },
+      {
+        id: 2,
+        type: "cargo",
+        from: "العمارة",
+        to: "بغداد",
+        date: "2026-12-28",
+        time: "10:00",
+        seats: "",
+        price: "",
+        note: "لدي كرتون متوسط الحجم أحتاج توصيله لبغداد، السعر بالاتفاق.",
+        author: "حسين علي",
+        phone: "9647700000002"
+      },
+      {
+        id: 3,
+        type: "taxi",
+        from: "بغداد",
+        to: "النجف",
+        date: "2026-12-29",
+        time: "14:00",
+        seats: 4,
+        price: 35000,
+        note: "سيارة حديثة مكيفة، انطلاق مباشر من أي منطقة.",
+        author: "كابتن مصطفى",
+        phone: "9647800000003"
+      }
+    ];
+
+    let items = JSON.parse(localStorage.getItem('yallaway_v2')) || defaultItems;
+    let currentFilter = 'all';
+
+    function switchTab(tab) {
+      const searchView = document.getElementById('search-view');
+      const offerView = document.getElementById('offer-view');
+      const buttons = document.querySelectorAll('.tab-btn');
+
+      if (tab === 'search') {
+        searchView.classList.remove('hidden');
+        offerView.classList.add('hidden');
+        buttons[0].classList.add('active');
+        buttons[1].classList.remove('active');
+        renderItems();
+      } else {
+        searchView.classList.add('hidden');
+        offerView.classList.remove('hidden');
+        buttons[0].classList.remove('active');
+        buttons[1].classList.add('active');
+      }
+    }
+
+    function setFilter(type, btn) {
+      currentFilter = type;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderItems();
+    }
+
+    function toggleFormFields() {
+      const type = document.getElementById('type').value;
+      const seatsGroup = document.getElementById('seats-group');
+      seatsGroup.style.display = (type === 'cargo') ? 'none' : 'block';
+    }
+
+    function getBadge(type) {
+      if (type === 'ride') return `<span class="badge badge-ride">🚗 مشاركة رحلة</span>`;
+      if (type === 'cargo') return `<span class="badge badge-cargo">📦 نقل بضائع / طرود</span>`;
+      return `<span class="badge badge-taxi">🚕 تاكسي بين المدن</span>`;
+    }
+
+    function renderItems() {
+      const query = document.getElementById('search-input').value.trim();
+      const list = document.getElementById('items-list');
+
+      const filtered = items.filter(item => {
+        const matchesType = currentFilter === 'all' || item.type === currentFilter;
+        const matchesText = !query || item.from.includes(query) || item.to.includes(query) || (item.note && item.note.includes(query));
+        return matchesType && matchesText;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-state">لا توجد إعلانات مطابقة لبحثك حالياً.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(item => {
+        const priceLabel = item.price ? `${Number(item.price).toLocaleString()} د.ع` : 'بالاتفاق';
+        const waText = encodeURIComponent(`مرحباً ${item.author}، بخصوص إعلانك من ${item.from} إلى ${item.to} على تطبيق يلا وي، هل لا يزال متاحاً؟`);
+        return `
+          <div class="card">
+            ${getBadge(item.type)}
+            <div class="card-header">
+              <div class="route">${item.from} ← ${item.to}</div>
+              <div class="price">${priceLabel}</div>
+            </div>
+            <div class="details">
+              <span>📅 ${item.date}</span>
+              <span>⏰ ${item.time}</span>
+              ${item.type !== 'cargo' && item.seats ? `<span>💺 ${item.seats} مقاعد</span>` : ''}
+            </div>
+            ${item.note ? `<div class="note">${item.note}</div>` : ''}
+            <div class="footer-row">
+              <span class="author">${item.author}</span>
+              <a href="https://wa.me/${item.phone}?text=${waText}" target="_blank" class="btn-whatsapp">
+                تواصل واتساب
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addItem(e) {
+      e.preventDefault();
+      const type = document.getElementById('type').value;
+      const newItem = {
+        id: Date.now(),
+        type,
+        from: document.getElementById('from').value.trim(),
+        to: document.getElementById('to').value.trim(),
+        date: document.getElementById('date').value,
+        time: document.getElementById('time').value,
+        seats: type === 'cargo' ? '' : document.getElementById('seats').value,
+        price: document.getElementById('price').value.trim(),
+        note: document.getElementById('note').value.trim(),
+        author: document.getElementById('author').value.trim(),
+        phone: document.getElementById('phone').value.replace(/\D/g, '')
+      };
+
+      items.unshift(newItem);
+      localStorage.setItem('yallaway_v2', JSON.stringify(items));
+      document.getElementById('offer-form').reset();
+      toggleFormFields();
+      showToast('✅ تم نشر إعلانك بنجاح!');
+      switchTab('search');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    renderItems();
+  </script>
+</body>
+</html>
